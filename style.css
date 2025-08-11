@@ -1,0 +1,265 @@
+/* ====== Color Palette ====== */
+:root {
+  --bg-light: #f4f4f4;
+  --bg-dark: #1e1e1e;
+  --card-light: #ffffff;
+  --card-dark: #2a2a2a;
+  --text-light: #333333;
+  --text-dark: #f4f4f4;
+  --accent: #007aff;
+}
+
+/* ====== Global Styles ====== */
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 2rem;
+  background-color: var(--bg-light);
+  color: var(--text-light);
+  transition: background-color 0.3s, color 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  overflow:hidden; 
+}
+
+/* ====== Dark Theme ====== */
+body.dark-theme {
+  background-color: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+/* ====== Card Base Styles ====== */
+.card {
+  background-color: var(--card-light);
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s, color 0.3s;
+  width: 50vw;
+  box-sizing: border-box;
+  margin-bottom: 2rem;
+}
+
+body.dark-theme .card {
+  background-color: var(--card-dark);
+  color: var(--text-dark);
+}
+
+/* ====== Top Bar (Search + Theme Toggle) ====== */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin:6vw;
+}
+
+/* Search container */
+.search-container {
+  display: flex;
+  gap: 0.5rem;
+  flex-grow: 1;
+  max-width: 450px;
+}
+
+/* Search input */
+.search-input {
+  flex-grow: 1;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.3s, background-color 0.3s, color 0.3s;
+  background-color: white;
+  color: var(--text-light);
+  height: 38px;
+  box-sizing: border-box;
+}
+
+.search-input:focus {
+  border-color: #005fcc;
+}
+
+body.dark-theme .search-input {
+  background-color: var(--card-dark);
+  border-color: var(--accent);
+}
+.search-container {
+  display: flex;
+  max-width: 450px;
+  flex-grow: 1;
+
+}
+
+.search-input {
+  flex-grow: 1;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;;
+  border-right: none; /* remove right border so button joins flush */
+  border-radius: 6px 0 0 6px; /* rounded left corners only */
+  outline: none;
+  transition: border-color 0.3s, background-color 0.3s, color 0.3s;
+  background-color: white;
+  color: var(--text-light);
+  height: 38px;
+  box-sizing: border-box;
+}
+
+.search-button {
+    background-color: white;
+  color: white;
+  border: 2px solid var(--accent);
+  border-left: none; /* remove left border to join input */
+  border-radius: 0 6px 6px 0; /* rounded right corners only */
+  cursor: pointer;
+  height: 38px;
+  width: 42px;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s, border-color 0.3s;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.search-button:hover {
+  background-color: #005fcc;
+  border-color: #005fcc;
+}
+
+/* Adjust focus on input so border is consistent */
+.search-input:focus {
+  border-color: #005fcc;
+  border-right: none;
+}
+
+/* Dark theme adjustments */
+body.dark-theme .search-input {
+  background-color: var(--card-dark);
+  color: var(--text-dark);
+  border-color: var(--accent);
+  border-right: none;
+}
+
+body.dark-theme .search-button {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+body.dark-theme .search-button:hover {
+  background-color: #005fcc;
+  border-color: #005fcc;
+}
+
+
+/* Theme toggle button */
+#theme-toggle {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  height: 38px;
+  flex-shrink: 0;
+  transition: background-color 0.3s;
+}
+
+#theme-toggle:hover {
+  background-color: #005fcc;
+}
+
+/* ====== Profile Card Layout ====== */
+.profile-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 2.5rem;
+  
+}
+
+/* Left section */
+.card-left {
+  max-width: 60%;
+}
+
+.username {
+  font-weight: 600;
+}
+
+.reponame {
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.tagline {
+  font-size: 1.1rem;
+  margin: 0.5rem 0 1rem;
+  margin-bottom:2vw;
+}
+
+.stats {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 0.5rem;
+}
+
+.stats span {
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.stats b {
+  font-size: 1.3rem;
+  display: block;
+  margin-top: 0.2rem;
+}
+
+/* Right section */
+.card-right .avatar {
+  width: 160px;
+  height: 200px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+/* Dark mode text colors for profile card */
+body.dark-theme .card-left,
+body.dark-theme .stats span,
+body.dark-theme .tagline,
+body.dark-theme .username{
+  color: var(--text-dark);
+}
+
+/* Responsive tweak */
+@media (max-width: 640px) {
+  .profile-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .card-left {
+    max-width: 100%;
+    margin-bottom: 1.5rem;
+  }
+  .card-right .avatar {
+    width: 80px;
+    height: 80px;
+  }
+  .top-bar {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .search-container {
+    max-width: 100%;
+  }
+  #theme-toggle {
+    flex-grow: 1;
+  }
+}
